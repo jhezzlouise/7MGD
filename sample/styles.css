@@ -158,45 +158,15 @@
     .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 54px; color: #b7b9b1; font-size: 11px; }
     .hero-note b { color: var(--white); }
     .hero-note span { width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); }
-    .hero-art { position: relative; min-height: 425px; }
-    .art-glass {
-      position: absolute;
-      inset: 20px 2% 20px 8%;
+    .hero-art {
+      position: relative;
+      min-height: 425px;
       overflow: hidden;
       border: 1px solid rgba(255,255,255,.48);
-      background:
-        linear-gradient(116deg, transparent 0 39%, rgba(255,255,255,.23) 39.2% 39.8%, transparent 40%),
-        linear-gradient(160deg, rgba(212,233,238,.36), rgba(91,124,134,.13) 45%, rgba(246,247,233,.2)),
-        linear-gradient(90deg, transparent 49.3%, rgba(255,255,255,.55) 49.5% 50.1%, transparent 50.3%);
       box-shadow: 23px 25px 0 -18px var(--yellow), 0 30px 90px rgba(0,0,0,.4);
-      transform: perspective(900px) rotateY(-12deg) rotateZ(-2deg);
+      transform: perspective(900px) rotateY(-7deg) rotateZ(-1deg);
     }
-    .art-glass::before, .art-glass::after { position: absolute; content: ""; }
-    .art-glass::before {
-      inset: 0 0 0 70%;
-      border-left: 9px solid rgba(248,201,40,.92);
-      background: linear-gradient(140deg, rgba(255,255,255,.14), transparent 40%);
-    }
-    .art-glass::after { inset: auto 0 12% 0; height: 7px; background: rgba(255,255,255,.42); }
-    .art-frame { position: absolute; inset: 0; border: 9px solid rgba(248,249,245,.75); border-bottom-width: 13px; }
-    .art-frame::before { position: absolute; top: 0; bottom: 0; left: 33.3%; width: 7px; background: rgba(255,255,255,.65); content: ""; }
-    .art-frame::after { position: absolute; top: 0; bottom: 0; left: 66.6%; width: 7px; background: rgba(255,255,255,.65); content: ""; }
-    .art-label {
-      position: absolute;
-      right: -1%;
-      bottom: 4%;
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      max-width: 230px;
-      padding: 16px 19px;
-      background: var(--yellow);
-      color: var(--ink);
-      box-shadow: 0 13px 32px rgba(0,0,0,.23);
-    }
-    .art-label b { font-size: 12px; line-height: 1.4; }
-    .art-label span { font-size: 22px; }
-    .hero-index { position: absolute; right: 2%; bottom: 4%; color: rgba(255,255,255,.28); font-family: var(--serif); font-size: 12px; letter-spacing: .13em; writing-mode: vertical-rl; }
+    .hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; }
 
     .intro-strip { border-bottom: 1px solid var(--line); background: #fff; }
     .intro-inner { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; align-items: center; gap: 0; }
@@ -331,8 +301,6 @@
       .hero-copy > p:not(.eyebrow) { font-size: 13px; }
       .hero-note { margin-top: 30px; }
       .hero-art { min-height: 280px; margin: 0 7px; }
-      .art-glass { inset: 12px 4% 14px 5%; }
-      .art-label { right: 0; bottom: 0; }
       .intro-inner { grid-template-columns: 1fr 1fr; }
       .intro-lead, .intro-item { min-height: 84px; padding: 14px 10px; font-size: 10px; }
       .intro-lead { padding-left: 0; font-size: 14px; }
