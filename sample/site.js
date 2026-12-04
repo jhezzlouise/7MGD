@@ -1,3 +1,59 @@
+const pageLoader = document.createElement("div");
+pageLoader.className = "page-loader";
+pageLoader.setAttribute("aria-hidden", "true");
+pageLoader.innerHTML = `
+  <div class="page-loader-content" role="status" aria-live="polite">
+    <span class="page-loader-mark" aria-hidden="true">7M</span>
+    <span class="page-loader-spinner" aria-hidden="true"></span>
+    <span class="page-loader-label">Loading 7MGD</span>
+  </div>
+`;
+document.body.append(pageLoader);
+
+function showPageLoader() {
+  pageLoader.classList.add("is-visible");
+  pageLoader.setAttribute("aria-hidden", "false");
+}
+
+function hidePageLoader() {
+  pageLoader.classList.remove("is-visible");
+  pageLoader.setAttribute("aria-hidden", "true");
+}
+
+if (document.readyState !== "complete") {
+  showPageLoader();
+  window.addEventListener("load", hidePageLoader, { once: true });
+}
+
+window.addEventListener("pageshow", hidePageLoader);
+document.addEventListener("click", (event) => {
+  const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+  if (
+    !link ||
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey ||
+    link.hasAttribute("download") ||
+    (link.target && link.target !== "_self")
+  ) {
+    return;
+  }
+
+  const destination = new URL(link.href, window.location.href);
+  if (
+    destination.origin !== window.location.origin ||
+    (destination.pathname === window.location.pathname &&
+      destination.search === window.location.search)
+  ) {
+    return;
+  }
+
+  showPageLoader();
+}, true);
+
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".nav-links");
 
