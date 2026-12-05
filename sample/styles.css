@@ -237,6 +237,7 @@
 
     .contact { background: var(--paper); }
     .contact-grid { display: grid; grid-template-columns: .86fr 1.14fr; gap: 70px; }
+    .quote-contact-grid { grid-template-columns: minmax(0, 680px); }
     .contact h2 { max-width: 460px; }
     .contact-copy { max-width: 390px; margin: 18px 0 30px; color: var(--muted); font-size: 13px; line-height: 1.8; }
     .contact-details { display: grid; gap: 15px; }

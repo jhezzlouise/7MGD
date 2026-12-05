@@ -2,7 +2,7 @@
 
 ## Customer enquiries and quotations
 
-Customers can open `quotation.html` to send a project enquiry. Staff can open `admin-quotation.html` to prepare a quotation, add project items, select applicable terms with checkboxes, and print or save the preview as a PDF. VAT quotations add 12% to the subtotal; non-VAT quotations exclude VAT. The quote is generated in the browser and is not stored or emailed, so add the payment details for each quotation before printing.
+Customers can open `quotation.html` to contact 7MGD by phone or email about a project. Staff can open `admin-quotation.html` to prepare a quotation, add project items, select applicable terms with checkboxes, and print or save the preview as a PDF. VAT quotations add 12% to the subtotal; non-VAT quotations exclude VAT. The quote is generated in the browser and is not stored or emailed, so add the payment details for each quotation before printing.
 
 The admin page is a separate interface only; this project does not implement authentication or role-based access control. Do not treat the admin page as protected from public access.
 
