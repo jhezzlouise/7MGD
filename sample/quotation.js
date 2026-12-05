@@ -75,9 +75,15 @@ if (quotationForm) {
 
     const termsPreview = document.querySelector("#preview-terms");
     termsPreview.replaceChildren();
-    for (const term of formData.get("terms").split(/\r?\n/).filter(Boolean)) {
+    for (const termInput of quotationForm.querySelectorAll('input[name="terms"]')) {
       const paragraph = document.createElement("p");
-      paragraph.textContent = `• ${term}`;
+      const checkbox = document.createElement("span");
+      checkbox.className = "quote-term-checkbox";
+      checkbox.setAttribute("aria-hidden", "true");
+      checkbox.textContent = termInput.checked ? "☑" : "☐";
+      const text = document.createElement("span");
+      text.textContent = termInput.value;
+      paragraph.append(checkbox, text);
       termsPreview.append(paragraph);
     }
   }

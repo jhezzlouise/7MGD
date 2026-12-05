@@ -303,7 +303,13 @@
     .quote-payment { min-height: 34px; margin: 0; white-space: pre-wrap; text-align: center; }
     .quote-terms { margin-top: 13px; padding-top: 9px; border-top: 1px solid #999; }
     .quote-terms h3 { margin: 0 0 6px; font-size: 10px; }
-    .quote-terms p { margin: 3px 0; font-size: 8px; line-height: 1.45; }
+    .quote-terms p { display: grid; grid-template-columns: 12px 1fr; gap: 4px; margin: 3px 0; font-size: 8px; line-height: 1.45; }
+    .quote-term-checkbox { font-size: 10px; line-height: 1; }
+    .terms-field { min-width: 0; margin: 0 0 15px; padding: 0; border: 0; }
+    .terms-field legend { margin-bottom: 9px; padding: 0; font-size: 10px; font-weight: 750; }
+    .terms-options { display: grid; gap: 10px; }
+    .term-option { display: flex; align-items: flex-start; gap: 9px; color: #45473f; font-size: 11px; line-height: 1.55; }
+    .term-option input { width: 15px; height: 15px; flex: 0 0 auto; margin: 1px 0 0; accent-color: #9c7900; }
     .quote-signoff { margin: 14px 0 0; font-size: 8px; font-style: italic; text-align: right; }
     .quote-preview [hidden] { display: none; }
 

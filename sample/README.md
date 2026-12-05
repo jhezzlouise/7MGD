@@ -2,7 +2,7 @@
 
 ## Quotation builder
 
-Open `quotation.html` to prepare a quotation, add project items, and print or save the preview as a PDF. VAT quotations add 12% to the subtotal; non-VAT quotations exclude VAT. The quote is generated in the browser and is not stored or emailed, so add the payment details for each quotation before printing.
+Open `quotation.html` to prepare a quotation, add project items, select applicable terms with checkboxes, and print or save the preview as a PDF. VAT quotations add 12% to the subtotal; non-VAT quotations exclude VAT. The quote is generated in the browser and is not stored or emailed, so add the payment details for each quotation before printing.
 
 ## Deploy to Railway
 

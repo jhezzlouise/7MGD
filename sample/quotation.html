@@ -58,11 +58,17 @@
               </div>
             </div>
             <div class="field"><label for="payment-details">Payment details</label><textarea id="payment-details" name="paymentDetails" placeholder="Add BDO / GCash details or payment instructions"></textarea></div>
-            <div class="field"><label for="terms">General terms and conditions</label><textarea id="terms" name="terms">Any changes to the quotation shall be charged accordingly.
-This quotation is based on the specifications provided by the client.
-Prices are subject to change without prior notice.
-7MGD Aluminum and Glass Installation Services is not responsible for loss of or damage to materials furnished by others.
-A 60% down payment is required to start an approved project. The remaining 40% is due upon project completion.</textarea></div>
+            <fieldset class="terms-field">
+              <legend>General terms and conditions</legend>
+              <div class="terms-options">
+                <label class="term-option"><input type="checkbox" name="terms" value="Any changes to the quotation shall be charged accordingly." checked><span>Any changes to the quotation shall be charged accordingly.</span></label>
+                <label class="term-option"><input type="checkbox" name="terms" value="The quotation stated above is based only on the specifications provided by the client." checked><span>The quotation stated above is based only on the specifications provided by the client.</span></label>
+                <label class="term-option"><input type="checkbox" name="terms" value="Prices are subject to change without prior notice." checked><span>Prices are subject to change without prior notice.</span></label>
+                <label class="term-option"><input type="checkbox" name="terms" value="7MGD Aluminum and Glass Installation Services shall not be responsible for any loss and/or damage to materials furnished by others." checked><span>7MGD Aluminum and Glass Installation Services shall not be responsible for any loss and/or damage to materials furnished by others.</span></label>
+                <label class="term-option"><input type="checkbox" name="terms" value="7MGD Aluminum and Glass Installation Services requires a 60% down payment on an approved project to start. The remaining 40% will be settled once the project is completed." checked><span>7MGD Aluminum and Glass Installation Services requires a 60% down payment on an approved project to start. The remaining 40% will be settled once the project is completed.</span></label>
+              </div>
+              <p class="form-footnote">All terms appear on the quotation. Checked terms are marked; unchecked terms print as empty boxes.</p>
+            </fieldset>
             <p class="form-footnote">The quotation updates as you type. Use Print / Save PDF to create a customer-ready copy.</p>
           </form>
           <article class="quote-preview" id="quotation-preview" aria-label="Quotation preview">
