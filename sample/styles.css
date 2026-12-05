@@ -253,6 +253,60 @@
     .form-footnote { margin: 12px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
     .form-status { min-height: 18px; margin: 8px 0 0; color: #46513a; font-size: 11px; }
 
+    .quote-builder { background: #e9ebe3; }
+    .quote-toolbar { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+    .quote-toolbar .eyebrow { margin-bottom: 10px; }
+    .quote-type { display: flex; flex-wrap: wrap; gap: 10px; }
+    .quote-type label { cursor: pointer; }
+    .quote-type input { position: absolute; opacity: 0; }
+    .quote-type span { display: grid; min-width: 180px; gap: 4px; padding: 13px 16px; border: 1px solid #d5d7ce; background: #fff; font-size: 12px; font-weight: 800; }
+    .quote-type small { color: var(--muted); font-size: 10px; font-weight: 500; }
+    .quote-type input:checked + span { border-color: #9c7900; box-shadow: inset 0 0 0 1px #9c7900; }
+    .quote-type input:focus-visible + span { outline: 2px solid #9c7900; outline-offset: 3px; }
+    .quote-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: 24px; }
+    .quote-editor, .quote-preview { min-width: 0; padding: 26px; border: 1px solid var(--line); background: #fff; }
+    .quote-editor > h2 { margin: 0 0 24px; font-size: 25px; letter-spacing: -.04em; }
+    .quote-editor .field label { font-size: 10px; }
+    .quote-items-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 7px 0 12px; }
+    .quote-items-heading h3 { margin: 0; font-size: 14px; }
+    .quote-add, .quote-remove { border: 1px solid #dfe0d8; background: #fff; color: var(--ink); cursor: pointer; }
+    .quote-add { padding: 8px 11px; font-size: 11px; font-weight: 750; }
+    .quote-remove { align-self: center; width: 29px; height: 29px; font-size: 18px; }
+    .quote-item-row { display: grid; grid-template-columns: 1.05fr 1.5fr .65fr .7fr 1fr 29px; align-items: end; gap: 8px; padding: 12px 0 0; border-top: 1px solid var(--line); }
+    .quote-item-row .field { min-width: 0; }
+    .quote-item-row .field input, .quote-item-row .field select { min-width: 0; padding-inline: 8px; font-size: 11px; }
+    .quote-item-row .field label { font-size: 9px; }
+    .quote-preview { padding: 22px; color: #161616; font-family: Arial, sans-serif; font-size: 10px; }
+    .quote-company { display: flex; align-items: center; gap: 12px; padding-bottom: 9px; border-bottom: 1px solid #555; }
+    .quote-logo { width: 125px; height: 56px; object-fit: contain; }
+    .quote-company h2 { margin: 0; font-family: Georgia, serif; font-size: 16px; line-height: 1.1; letter-spacing: -.03em; }
+    .quote-company p { margin: 5px 0 0; font-family: Georgia, serif; font-size: 10px; font-style: italic; text-align: center; }
+    .quote-address { margin: 7px 0 15px; font-size: 8px; line-height: 1.5; text-align: center; }
+    .quote-title-row { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+    .quote-title-row > h2 { margin: 0; color: #121212; font-size: 27px; letter-spacing: .01em; }
+    #preview-tax-label { display: block; color: #737373; font-size: 10px; letter-spacing: .1em; text-align: center; }
+    .quote-title-row > div { min-width: 145px; border: 1px solid #555; }
+    .quote-title-row p { display: flex; justify-content: space-between; gap: 8px; margin: 0; padding: 4px 6px; font-size: 9px; }
+    .quote-title-row p + p { border-top: 1px solid #aaa; }
+    .quote-recipient { margin: 14px 0; padding: 8px 0; border-block: 1px solid #ddd; }
+    .quote-recipient p { display: grid; grid-template-columns: 68px 1fr; gap: 8px; margin: 2px 0; }
+    .quote-intro { margin: 13px 0 7px; }
+    .quote-table { width: 100%; border-collapse: collapse; }
+    .quote-table th, .quote-table td { padding: 6px 5px; border-bottom: 1px solid #d6d6d6; text-align: right; vertical-align: top; }
+    .quote-table thead th { border-block: 1px solid #555; font-size: 9px; }
+    .quote-table th:first-child, .quote-table td:first-child { text-align: left; }
+    .quote-table tbody td { font-size: 9px; }
+    .quote-table tfoot th, .quote-table tfoot td { border-bottom: 0; }
+    .quote-table .quote-vat-row td, .quote-table .quote-vat-row th { color: #2e6940; }
+    .quote-table .quote-total-row th, .quote-table .quote-total-row td { border-top: 1px solid #333; font-size: 11px; font-weight: 800; }
+    .quote-payment-title { margin: 13px 0 5px; text-align: center; }
+    .quote-payment { min-height: 34px; margin: 0; white-space: pre-wrap; text-align: center; }
+    .quote-terms { margin-top: 13px; padding-top: 9px; border-top: 1px solid #999; }
+    .quote-terms h3 { margin: 0 0 6px; font-size: 10px; }
+    .quote-terms p { margin: 3px 0; font-size: 8px; line-height: 1.45; }
+    .quote-signoff { margin: 14px 0 0; font-size: 8px; font-style: italic; text-align: right; }
+    .quote-preview [hidden] { display: none; }
+
     footer { padding: 25px 0; background: #11120f; color: #b9bbb2; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; font-size: 10px; }
     .footer-inner strong { color: var(--white); letter-spacing: .05em; }
@@ -261,9 +315,24 @@
     @media (max-width: 850px) {
       .hero-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
       .hero-art { min-height: 360px; }
-      .brand-logo { width: 150px; }
-      .nav-links { gap: 16px; }
-      .nav-links a { font-size: 11px; }
+      .brand-logo { width: 135px; }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-cta { display: none; }
+      .nav-links {
+        position: absolute;
+        top: 67px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 18px 15px;
+        border-bottom: 1px solid #383a32;
+        background: #151612;
+      }
+      .nav-links.is-open { display: grid; }
+      .nav-links a { padding: 13px 4px; border-bottom: 1px solid #30322b; font-size: 13px; }
       .intro-inner { grid-template-columns: 1fr 1fr; }
       .intro-lead { padding-left: 20px; }
       .intro-item:nth-child(3) { border-left: 0; }
@@ -271,6 +340,8 @@
       .work-grid { grid-template-columns: repeat(2, 1fr); }
       .strategy-grid { grid-template-columns: repeat(2, 1fr); }
       .quality-grid, .contact-grid { gap: 40px; }
+      .quote-layout { grid-template-columns: 1fr; }
+      .quote-item-row { grid-template-columns: 1fr 1.5fr .7fr .8fr 1fr 29px; }
     }
     @media (max-width: 640px) {
       .wrap { width: min(var(--wrap), calc(100% - 36px)); }
@@ -327,6 +398,22 @@
       .quality h2 { max-width: 380px; }
       .contact-form { padding: 21px; }
       .form-row { grid-template-columns: 1fr; gap: 0; }
+      .quote-toolbar { align-items: stretch; flex-direction: column; }
+      .quote-toolbar .button { width: 100%; }
+      .quote-type label { flex: 1; }
+      .quote-type span { min-width: 0; height: 100%; }
+      .quote-editor, .quote-preview { padding: 17px; }
+      .quote-item-row { grid-template-columns: 1fr 1fr; gap: 0 10px; }
+      .quote-item-row .field:nth-child(2) { grid-column: span 2; }
+      .quote-remove { grid-column: 2; grid-row: 3; justify-self: end; margin-bottom: 15px; }
+      .quote-company { align-items: start; gap: 7px; }
+      .quote-logo { width: 75px; height: 44px; }
+      .quote-company h2 { font-size: 12px; }
+      .quote-company p { font-size: 8px; }
+      .quote-title-row { align-items: start; }
+      .quote-title-row > h2 { font-size: 21px; }
+      .quote-title-row > div { min-width: 125px; }
+      .quote-table th, .quote-table td { padding-inline: 3px; font-size: 8px; }
       .footer-inner { flex-direction: column; align-items: start; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -354,4 +441,12 @@
       .shortcut-grid { grid-template-columns: 1fr; gap: 10px; }
       .shortcut-card { min-height: 0; padding: 22px; }
       .shortcut-card h2 { margin-top: 14px; }
+    }
+    @media print {
+      @page { margin: 12mm; }
+      body { background: #fff; }
+      body > *:not(main), main > *:not(.quote-builder), .quote-toolbar, .quote-editor, .quote-builder > .wrap > .quote-toolbar { display: none !important; }
+      .quote-builder, .quote-builder .wrap, .quote-layout, .quote-preview { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: #fff; box-shadow: none; }
+      .quote-preview { font-size: 9pt; }
+      .quote-table tr, .quote-company, .quote-recipient, .quote-terms { break-inside: avoid; }
     }

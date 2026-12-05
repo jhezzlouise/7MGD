@@ -1,5 +1,9 @@
 # 7MGD website
 
+## Quotation builder
+
+Open `quotation.html` to prepare a quotation, add project items, and print or save the preview as a PDF. VAT quotations add 12% to the subtotal; non-VAT quotations exclude VAT. The quote is generated in the browser and is not stored or emailed, so add the payment details for each quotation before printing.
+
 ## Deploy to Railway
 
 The contact form uses the Node.js backend to send each enquiry to `ENQUIRY_TO` and send a confirmation to the customer through Resend. The backend must be hosted; opening an HTML file directly or using static-only hosting will not send email.

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11120f">
+  <meta name="description" content="Prepare and print a 7MGD Aluminum and Glass quotation with VAT or non-VAT pricing.">
+  <title>Quotation | 7MGD Aluminum &amp; Glass</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+  <script src="quotation.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topline"><div class="wrap"><span>Aluminum &amp; glass installation services</span><span><a href="tel:+639277819291">Call us: (+63) 927-781-9291</a></span></div></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="7MGD Aluminum and Glass home"><img class="brand-logo" src="images/logo.png" alt="7MGD Aluminum and Glass Installation Services"></a>
+      <nav class="nav-links" id="site-nav" aria-label="Main navigation">
+        <a href="services.html">Services</a><a href="work.html">Our work</a><a href="journey.html">How it works</a><a href="approach.html">Our approach</a><a href="strategy.html">Marketing plan</a><a href="quotation.html" aria-current="page">Quotation</a><a href="contact.html">Contact</a>
+      </nav>
+      <a class="nav-cta" href="quotation.html">Create a quote <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-intro" id="top"><div class="wrap"><p class="eyebrow">Quotation builder</p><h1>Prepare a clear project quote.</h1><p>Add the customer and item details, choose a VAT or non-VAT quotation, then print or save it as a PDF.</p></div></section>
+    <section class="section quote-builder">
+      <div class="wrap">
+        <div class="quote-toolbar">
+          <div><p class="eyebrow">Pricing type</p><div class="quote-type" role="group" aria-label="Choose quotation tax type">
+            <label><input type="radio" name="tax-type" value="vat" checked><span>VAT quotation <small>12% VAT added</small></span></label>
+            <label><input type="radio" name="tax-type" value="non-vat"><span>Non-VAT quotation <small>No VAT added</small></span></label>
+          </div></div>
+          <button class="button quote-print" type="button">Print / Save PDF <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="quote-layout">
+          <form class="quote-editor" id="quotation-form">
+            <h2>Quote details</h2>
+            <div class="form-row">
+              <div class="field"><label for="attention">Attention / Customer</label><input id="attention" name="attention" placeholder="Customer name"></div>
+              <div class="field"><label for="project-name">Project</label><input id="project-name" name="project" placeholder="Project name or location"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="quote-date">Date</label><input id="quote-date" name="date" type="date" required></div>
+              <div class="field"><label for="quote-number">Quotation No.</label><input id="quote-number" name="quotationNumber" required></div>
+            </div>
+            <div class="quote-items-heading"><h3>Items &amp; measurements</h3><button class="quote-add" type="button" id="add-item">+ Add item</button></div>
+            <div class="quote-items" id="quote-items">
+              <div class="quote-item-row">
+                <div class="field"><label>Category</label><select name="category" aria-label="Item category"><option>Fixed glass</option><option>Door</option><option>Other</option></select></div>
+                <div class="field"><label>Description / measurement</label><input name="description" placeholder="e.g. 1000mm x 1700mm" aria-label="Item description or measurement"></div>
+                <div class="field"><label>Qty.</label><input name="quantity" type="number" min="0" step="any" value="1" aria-label="Quantity"></div>
+                <div class="field"><label>Unit</label><input name="unit" value="set" aria-label="Unit"></div>
+                <div class="field"><label>Unit price (₱)</label><input name="unitPrice" type="number" min="0" step="0.01" placeholder="0.00" aria-label="Unit price in pesos"></div>
+                <button class="quote-remove" type="button" aria-label="Remove item">×</button>
+              </div>
+            </div>
+            <div class="field"><label for="payment-details">Payment details</label><textarea id="payment-details" name="paymentDetails" placeholder="Add BDO / GCash details or payment instructions"></textarea></div>
+            <div class="field"><label for="terms">General terms and conditions</label><textarea id="terms" name="terms">Any changes to the quotation shall be charged accordingly.
+This quotation is based on the specifications provided by the client.
+Prices are subject to change without prior notice.
+7MGD Aluminum and Glass Installation Services is not responsible for loss of or damage to materials furnished by others.
+A 60% down payment is required to start an approved project. The remaining 40% is due upon project completion.</textarea></div>
+            <p class="form-footnote">The quotation updates as you type. Use Print / Save PDF to create a customer-ready copy.</p>
+          </form>
+          <article class="quote-preview" id="quotation-preview" aria-label="Quotation preview">
+            <div class="quote-company">
+              <img src="images/logo.png" alt="" class="quote-logo">
+              <div><h2>7MGD-ALUMINUM AND GLASS INSTALLATION SERVICES</h2><p>“Transform your place into sanctuary of glass elegance”</p></div>
+            </div>
+            <p class="quote-address">Location: Blk 2 Lot 5, Starville HOA, Phase II Compound, Japan St., Brgy. Santa Ana, Taytay, Rizal<br>FB Page: 7MGD Aluminum and Glass Installation and Services &nbsp;·&nbsp; Email: 7mgdaluminumandglass@gmail.com &nbsp;·&nbsp; Contact No.: +639277819291</p>
+            <div class="quote-title-row"><h2>QUOTATION <span id="preview-tax-label">VAT</span></h2><div><p>Date: <b id="preview-date"></b></p><p>Quotation No.: <b id="preview-number"></b></p></div></div>
+            <div class="quote-recipient"><p><b>Attention:</b> <span id="preview-attention">Customer name</span></p><p><b>Project:</b> <span id="preview-project">Project name or location</span></p></div>
+            <p class="quote-intro">Please find herewith our price quotation for the following supplies including installation:</p>
+            <table class="quote-table">
+              <thead><tr><th>Product Description / Measurement</th><th>Qty.</th><th>Unit Price</th><th>Total Amount</th></tr></thead>
+              <tbody id="preview-items"></tbody>
+              <tfoot>
+                <tr><th colspan="3">Subtotal:</th><td id="preview-subtotal">₱0.00</td></tr>
+                <tr class="quote-vat-row"><th colspan="3">VAT (12%):</th><td id="preview-vat">₱0.00</td></tr>
+                <tr class="quote-total-row"><th colspan="3">TOTAL:</th><td id="preview-total">₱0.00</td></tr>
+              </tfoot>
+            </table>
+            <p class="quote-payment-title">For Payment:</p>
+            <p class="quote-payment" id="preview-payment">Payment details to be confirmed.</p>
+            <div class="quote-terms"><h3>General Terms and Conditions</h3><div id="preview-terms"></div></div>
+            <p class="quote-signoff">Thank you for the opportunity to quote your project.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><strong>7MGD · ALUMINUM &amp; GLASS INSTALLATION SERVICES</strong><span>Built around clear communication and thoughtful work.</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
