@@ -10,6 +10,7 @@ if (quotationForm) {
   });
   const draftStorageKey = "7mgd-quotation-draft-v1";
   const saveStatus = document.querySelector("#quote-save-status");
+  const createQuotationPdf = window.createQuotationPdf;
 
   function formatDate(value) {
     if (!value) return "";
@@ -134,8 +135,118 @@ if (quotationForm) {
       return true;
     } catch (error) {
       console.error("Unable to save quotation draft:", error);
-      setSaveStatus("Could not save this quotation in the browser. Printing was stopped.", true);
+      setSaveStatus("Could not save this quotation in the browser. Saving or printing was stopped.", true);
       return false;
+    }
+  }
+
+  function getQuotationPdfData() {
+    const formData = new FormData(quotationForm);
+    const isVat = document.querySelector('[name="tax-type"]:checked').value === "vat";
+    const items = Array.from(itemsContainer.querySelectorAll(".quote-item-row"), (row) => {
+      const quantity = Number(row.querySelector('[name="quantity"]').value) || 0;
+      const unitPrice = Number(row.querySelector('[name="unitPrice"]').value) || 0;
+      return {
+        category: row.querySelector('[name="category"]').value,
+        description: row.querySelector('[name="description"]').value.trim(),
+        quantity,
+        unit: row.querySelector('[name="unit"]').value.trim(),
+        unitPrice,
+        total: Math.round((quantity * unitPrice + Number.EPSILON) * 100) / 100
+      };
+    });
+    const subtotal = Math.round((items.reduce((sum, item) => sum + item.total, 0) + Number.EPSILON) * 100) / 100;
+    const vat = isVat ? Math.round((subtotal * 0.12 + Number.EPSILON) * 100) / 100 : 0;
+
+    return {
+      companyName: "7MGD Aluminum and Glass Installation Services",
+      location: "Location: Blk 2 Lot 5, Starville HOA, Phase II Compound, Japan St., Brgy. Santa Ana, Taytay, Rizal",
+      contact: "FB Page: 7MGD Aluminum and Glass Installation and Services | Email: 7mgdaluminumandglass@gmail.com | Contact No.: +639277819291",
+      taxLabel: isVat ? "VAT" : "NON-VAT",
+      date: formatDate(formData.get("date")),
+      quotationNumber: formData.get("quotationNumber"),
+      attention: formData.get("attention"),
+      project: formData.get("project"),
+      items,
+      subtotal,
+      vat,
+      total: subtotal + vat,
+      paymentDetails: formData.get("paymentDetails"),
+      terms: Array.from(quotationForm.querySelectorAll('input[name="terms"]'), (input) => ({
+        checked: input.checked,
+        text: input.value
+      })),
+      preparedBy: "JANICA LOUIELA GOFREDO",
+      preparedTitle: "Company Secretary",
+      approvedBy: "MELFE BRILLANTE DABON",
+      approvedTitle: "Contractor"
+    };
+  }
+
+  function createQuotationFilename() {
+    const name = `${quotationForm.elements.quotationNumber.value}_${quotationForm.elements.attention.value}`
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-zA-Z0-9._-]+/g, "_")
+      .replace(/^_+|_+$/g, "");
+    return `${name || "7MGD_Quotation"}.pdf`;
+  }
+
+  async function savePdfToComputer() {
+    if (!quotationForm.reportValidity()) return;
+    const draftSaved = saveDraft();
+    try {
+      const pdf = new Blob([createQuotationPdf(getQuotationPdfData())], { type: "application/pdf" });
+      const filename = createQuotationFilename();
+      if (typeof window.showSaveFilePicker === "function") {
+        const fileHandle = await window.showSaveFilePicker({
+          suggestedName: filename,
+          types: [{ description: "PDF document", accept: { "application/pdf": [".pdf"] } }]
+        });
+        const writable = await fileHandle.createWritable();
+        try {
+          await writable.write(pdf);
+          await writable.close();
+        } catch (error) {
+          try {
+            await writable.abort();
+          } catch (abortError) {
+            console.error("Unable to cancel incomplete PDF save:", abortError);
+          }
+          throw error;
+        }
+        setSaveStatus(
+          `PDF saved to your computer as ${filename}.${draftSaved ? " Draft also saved in this browser." : " Browser draft could not be saved."}`,
+          !draftSaved
+        );
+        return;
+      }
+
+      const downloadUrl = URL.createObjectURL(pdf);
+      const downloadLink = document.createElement("a");
+      downloadLink.href = downloadUrl;
+      downloadLink.download = filename;
+      document.body.append(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 30000);
+      setSaveStatus(
+        `PDF download started. Check your Downloads folder for ${filename}.${draftSaved ? " Draft also saved in this browser." : " Browser draft could not be saved."}`,
+        !draftSaved
+      );
+    } catch (error) {
+      if (error.name === "AbortError") {
+        setSaveStatus(
+          draftSaved ? "PDF save was canceled. The draft is still saved in this browser." : "PDF save was canceled and the browser draft could not be saved.",
+          !draftSaved
+        );
+        return;
+      }
+      console.error("Unable to save quotation PDF to this computer:", error);
+      setSaveStatus(
+        `Could not save the PDF to this computer.${draftSaved ? " The draft is still saved in this browser." : " The browser draft could not be saved either."}`,
+        true
+      );
     }
   }
 
@@ -197,7 +308,7 @@ if (quotationForm) {
   }
 
   function markDraftChanged() {
-    setSaveStatus("Unsaved changes. Printing will save the latest version first.", false);
+    setSaveStatus("Unsaved changes. Saving or printing will store the latest version first.", false);
   }
 
   quotationForm.addEventListener("input", () => {
@@ -214,7 +325,7 @@ if (quotationForm) {
       markDraftChanged();
     });
   });
-  document.querySelector("#quote-save").addEventListener("click", saveDraft);
+  document.querySelector("#quote-save").addEventListener("click", savePdfToComputer);
   document.querySelector("#add-item").addEventListener("click", () => {
     itemsContainer.append(createItemRow());
     updateQuotation();

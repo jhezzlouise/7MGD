@@ -9,6 +9,7 @@
   <title>Admin Quote Builder | 7MGD Aluminum &amp; Glass</title>
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="stylesheet" href="styles.css">
+  <script src="quotation-pdf.js" defer></script>
   <script src="admin-quotation.js" defer></script>
 </head>
 <body class="admin-page">
@@ -56,7 +57,7 @@
           </div></div>
           <div class="quote-toolbar-actions">
             <div class="quote-action-buttons">
-              <button class="button quote-save" id="quote-save" type="button">Save draft</button>
+              <button class="button quote-save" id="quote-save" type="button">Save PDF to PC</button>
               <button class="button quote-print" type="button">Print / Save PDF <span aria-hidden="true">↗</span></button>
             </div>
             <p class="quote-save-status" id="quote-save-status" role="status" aria-live="polite">No saved draft yet.</p>
@@ -96,7 +97,7 @@
               </div>
               <p class="form-footnote">All terms appear on the quotation. Checked terms are marked; unchecked terms print as empty boxes.</p>
             </fieldset>
-            <p class="form-footnote">Save draft stores your quotation in this browser. Print / Save PDF saves the latest changes first, then opens the print dialog.</p>
+            <p class="form-footnote">Save PDF to PC opens a save dialog for a signed-ready PDF. If unavailable, it downloads to your browser's Downloads folder. It also keeps a draft in this browser. Print / Save PDF saves the latest changes first, then opens the print dialog.</p>
           </form>
           <article class="quote-preview" id="quotation-preview" aria-label="Quotation preview">
             <div class="quote-company">
