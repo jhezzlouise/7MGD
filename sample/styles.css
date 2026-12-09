@@ -660,12 +660,28 @@
     }
     @media print {
       @page { margin: 12mm; }
-      body { background: #fff; }
+      html, body { min-height: 0; background: #fff; }
       .admin-sidebar, .admin-topbar, .skip-link { display: none !important; }
-      .admin-shell { margin: 0; }
-      .admin-main, .admin-page .quote-builder, .admin-content { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: #fff; }
-      body > *:not(main), main > *:not(.quote-builder), .quote-toolbar, .quote-editor, .quote-builder > .wrap > .quote-toolbar { display: none !important; }
-      .quote-builder, .quote-builder .wrap, .quote-layout, .quote-preview { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: #fff; box-shadow: none; }
+      .admin-shell { display: block; min-height: 0; width: 100%; margin: 0; }
+      .admin-main, .admin-page .quote-builder, .admin-content {
+        display: block;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: #fff;
+      }
+      .quote-toolbar, .quote-editor { display: none !important; }
+      .quote-builder, .quote-layout, .quote-preview {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: #fff;
+        box-shadow: none;
+      }
       .quote-preview { font-size: 9pt; }
       .quote-table tr, .quote-company, .quote-recipient, .quote-terms, .quote-approvals { break-inside: avoid; }
     }
