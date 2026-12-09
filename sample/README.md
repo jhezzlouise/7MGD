@@ -4,7 +4,9 @@
 
 Customers can open `quotation.html` to contact 7MGD by phone or email about a project. Staff can open `admin-quotation.html` to prepare a quotation, add project items, select applicable terms with checkboxes, and print or save the preview as a PDF. VAT quotations add 12% to the subtotal; non-VAT quotations exclude VAT. The quote is generated in the browser and is not stored or emailed, so add the payment details for each quotation before printing.
 
-The admin page is a separate interface only; this project does not implement authentication or role-based access control. Do not treat the admin page as protected from public access.
+The quotation builder at `admin-quotation.html` requires an admin login. Admin passwords are stored as salted scrypt hashes, and the admin page is served only to authenticated sessions. The first admin account is created at `admin-login.html` using `ADMIN_SETUP_TOKEN`; after the first account is created, additional admins can be added from the Admin accounts page while signed in. Passwords must be at least 12 characters.
+
+Admin sessions use secure, HTTP-only cookies and expire after eight hours. Sessions are cleared when the server restarts, so admins will need to sign in again after deployments.
 
 ## Deploy to Railway
 
@@ -30,7 +32,13 @@ In Railway, open the deployed service, go to **Variables**, and add:
 
 Apply the variable changes and redeploy if Railway asks. Never add the API key to the browser or commit it to the project.
 
-### 4. Generate and test the public URL
+### 4. Configure admin access
+
+Mount a Railway volume at `/data`, then set `ADMIN_DATA_PATH` to `/data/admin-users.json` so admin accounts survive deployments. Set `ADMIN_SETUP_TOKEN` to a long, randomly generated secret. Generate one locally, for example with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`; do not use that command's output anywhere except Railway Variables, and do not commit the value.
+
+After deployment, visit `https://YOUR-RAILWAY-DOMAIN/admin-login.html` and create the first admin using that setup token. Remove `ADMIN_SETUP_TOKEN` from Railway Variables after account creation. Signed-in admins can create further admin accounts from the Admin accounts link in the quotation builder.
+
+### 5. Generate and test the public URL
 
 In the service's **Settings** page, generate a Railway domain. Open the resulting `https://...` URL, submit a test enquiry using an email address you can access, and check that both the customer confirmation and the business enquiry arrive. If not, inspect the service's deployment logs in Railway.
 

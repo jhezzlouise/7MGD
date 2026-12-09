@@ -124,6 +124,23 @@ if (quotationForm) {
     updateQuotation();
   });
   document.querySelector(".quote-print").addEventListener("click", () => window.print());
+  document.querySelector("#admin-logout").addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    try {
+      const response = await fetch("/api/admin/logout", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: "{}"
+      });
+      if (!response.ok) throw new Error("Unable to sign out. Please try again.");
+      window.location.assign("/admin-login.html");
+    } catch (error) {
+      document.querySelector("#admin-logout-status").textContent = error.message;
+      button.disabled = false;
+    }
+  });
 
   const dateInput = document.querySelector("#quote-date");
   const today = new Date();

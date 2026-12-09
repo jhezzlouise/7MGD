@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11120f">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin access | 7MGD Aluminum &amp; Glass</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="admin-login.js" defer></script>
+</head>
+<body class="admin-page admin-auth-page">
+  <main class="admin-auth-main">
+    <a class="admin-auth-brand" href="index.html">
+      <img src="images/logo.png" alt="7MGD Aluminum and Glass">
+      <span>Quotation management</span>
+    </a>
+    <div class="admin-auth-card">
+      <p class="eyebrow">Admin workspace</p>
+      <h1 id="auth-title">Admin access</h1>
+      <p class="admin-auth-intro">Sign in to prepare and print customer quotations.</p>
+
+      <section id="login-panel" hidden>
+        <form id="login-form" class="admin-auth-form">
+          <div class="field"><label for="login-email">Admin email</label><input id="login-email" name="email" type="email" autocomplete="username" required maxlength="254"></div>
+          <div class="field"><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="128"></div>
+          <button class="button" type="submit">Sign in</button>
+        </form>
+      </section>
+
+      <section id="setup-panel" hidden>
+        <h2>Create the first admin</h2>
+        <p>Use the one-time setup token configured by the site owner to create the first administrator.</p>
+        <form id="setup-form" class="admin-auth-form">
+          <div class="field"><label for="setup-token">Initial setup token</label><input id="setup-token" name="setupToken" type="password" autocomplete="off" required></div>
+          <div class="field"><label for="setup-email">Admin email</label><input id="setup-email" name="email" type="email" autocomplete="username" required maxlength="254"></div>
+          <div class="field"><label for="setup-password">Password</label><input id="setup-password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" aria-describedby="password-hint"><small id="password-hint">Use at least 12 characters.</small></div>
+          <button class="button" type="submit">Create admin account</button>
+        </form>
+      </section>
+
+      <section id="account-panel" hidden>
+        <p id="signed-in-email" class="signed-in-email"></p>
+        <h2>Create another admin</h2>
+        <p>Only signed-in administrators can add an account.</p>
+        <form id="account-form" class="admin-auth-form">
+          <div class="field"><label for="account-email">Admin email</label><input id="account-email" name="email" type="email" autocomplete="off" required maxlength="254"></div>
+          <div class="field"><label for="account-password">Temporary password</label><input id="account-password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" aria-describedby="account-password-hint"><small id="account-password-hint">Share this securely; the new admin can use it to sign in.</small></div>
+          <button class="button" type="submit">Create admin account</button>
+        </form>
+        <a class="admin-auth-return" href="admin-quotation.html">Return to quotation builder</a>
+      </section>
+
+      <p id="auth-status" class="admin-auth-status" role="status" aria-live="polite"></p>
+      <button id="logout-button" class="admin-auth-logout" type="button" hidden>Sign out</button>
+    </div>
+    <a class="admin-auth-home" href="index.html">Return to customer website</a>
+  </main>
+</body>
+</html>

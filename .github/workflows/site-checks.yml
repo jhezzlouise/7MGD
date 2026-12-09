@@ -27,6 +27,10 @@ jobs:
         working-directory: sample
         run: node --check server.js
 
+      - name: Test admin authentication
+        working-directory: sample
+        run: npm test
+
       - name: Smoke-test homepage and logo
         working-directory: sample
         run: |
