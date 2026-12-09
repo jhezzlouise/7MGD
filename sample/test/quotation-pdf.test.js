@@ -5,6 +5,7 @@ const createQuotationPdf = require("../quotation-pdf");
 test("creates a signed-ready PDF with quotation details and calculated amounts", () => {
   const pdf = Buffer.from(createQuotationPdf({
     taxLabel: "VAT",
+    logo: { hex: "FFD8FFD9", width: 1, height: 1 },
     date: "9 Dec 2026",
     quotationNumber: "7MGD-Q261209",
     attention: "Customer Example",
@@ -34,6 +35,8 @@ test("creates a signed-ready PDF with quotation details and calculated amounts",
   assert.match(pdf, /PHP 1,250\.00/);
   assert.match(pdf, /PHP 2,800\.00/);
   assert.match(pdf, /JANICA LOUIELA GOFREDO/);
+  assert.match(pdf, /\/Subtype \/Image/);
+  assert.match(pdf, /\/XObject << \/Im1 \d+ 0 R >>/);
   assert.match(pdf, /%%EOF$/);
   const crossReferenceOffset = Number(pdf.match(/startxref\n(\d+)/)?.[1]);
   assert.equal(pdf.slice(crossReferenceOffset, crossReferenceOffset + 4), "xref");

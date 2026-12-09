@@ -157,9 +157,27 @@ if (quotationForm) {
     });
     const subtotal = Math.round((items.reduce((sum, item) => sum + item.total, 0) + Number.EPSILON) * 100) / 100;
     const vat = isVat ? Math.round((subtotal * 0.12 + Number.EPSILON) * 100) / 100 : 0;
+    const logoImage = document.querySelector(".quote-logo");
+    if (!logoImage.complete || !logoImage.naturalWidth) {
+      throw new Error("The quotation logo is not available to include in the PDF.");
+    }
+    const logoCanvas = document.createElement("canvas");
+    logoCanvas.width = logoImage.naturalWidth;
+    logoCanvas.height = logoImage.naturalHeight;
+    const logoContext = logoCanvas.getContext("2d");
+    if (!logoContext) throw new Error("Could not prepare the quotation logo for the PDF.");
+    logoContext.fillStyle = "#fff";
+    logoContext.fillRect(0, 0, logoCanvas.width, logoCanvas.height);
+    logoContext.drawImage(logoImage, 0, 0);
+    const logoData = logoCanvas.toDataURL("image/jpeg", 0.92).split(",")[1];
+    const logoBytes = atob(logoData);
+    const logoHex = Array.from(logoBytes, (character) =>
+      character.charCodeAt(0).toString(16).padStart(2, "0")
+    ).join("");
 
     return {
       companyName: "7MGD Aluminum and Glass Installation Services",
+      logo: { hex: logoHex, width: logoCanvas.width, height: logoCanvas.height },
       location: "Location: Blk 2 Lot 5, Starville HOA, Phase II Compound, Japan St., Brgy. Santa Ana, Taytay, Rizal",
       contact: "FB Page: 7MGD Aluminum and Glass Installation and Services | Email: 7mgdaluminumandglass@gmail.com | Contact No.: +639277819291",
       taxLabel: isVat ? "VAT" : "NON-VAT",

@@ -4,6 +4,14 @@
     const left = 42;
     const right = 553;
     const pages = [];
+    const logoHex = typeof quotation.logo?.hex === "string" &&
+      /^[0-9a-f]+$/i.test(quotation.logo.hex) && quotation.logo.hex.length % 2 === 0
+      ? quotation.logo.hex.toUpperCase()
+      : "";
+    if (logoHex && (!Number.isInteger(quotation.logo.width) || !Number.isInteger(quotation.logo.height) ||
+      quotation.logo.width < 1 || quotation.logo.height < 1)) {
+      throw new Error("The quotation logo has invalid image dimensions.");
+    }
     let page;
     let y;
 
@@ -72,6 +80,10 @@
       page.push(`${width} w ${start} ${yPosition.toFixed(2)} m ${end} ${yPosition.toFixed(2)} l S\n`);
     }
 
+    function drawImage(x, yPosition, width, height) {
+      page.push(`q ${width} 0 0 ${height.toFixed(2)} ${x} ${yPosition} cm /Im1 Do Q\n`);
+    }
+
     function drawParagraph(value, x, maxCharacters, size, lineHeight, bold) {
       const lines = wrapText(value, maxCharacters);
       for (const line of lines) {
@@ -102,10 +114,18 @@
         drawRule(y);
         y -= 18;
       } else {
-        drawText(ascii(quotation.companyName).toUpperCase(), left, y, 15, true);
-        y -= 19;
-        drawText("Transform your place into sanctuary of glass elegance", left, y, 9, false);
-        y -= 15;
+        if (logoHex) {
+          const logoWidth = 180;
+          const logoHeight = logoWidth * quotation.logo.height / quotation.logo.width;
+          drawImage(left, 748, logoWidth, logoHeight);
+          drawText("Transform your place into sanctuary of glass elegance", 238, 780, 9, false);
+          y = 742;
+        } else {
+          drawText(ascii(quotation.companyName).toUpperCase(), left, y, 15, true);
+          y -= 19;
+          drawText("Transform your place into sanctuary of glass elegance", left, y, 9, false);
+          y -= 15;
+        }
         drawParagraph(quotation.location, left, 112, 7.5, 10, false);
         drawParagraph(quotation.contact, left, 112, 7.5, 10, false);
         drawRule(y - 2);
@@ -215,6 +235,7 @@
     drawText(quotation.approvedTitle, 310, y, 8, false);
 
     const pageObjects = [];
+    const logoObject = logoHex ? 5 + pages.length * 2 : null;
     const objects = [
       null,
       "<< /Type /Catalog /Pages 2 0 R >>",
@@ -231,10 +252,19 @@
         `BT /F1 7 Tf 1 0 0 1 ${left} 21 Tm (Page ${index + 1} of ${pages.length}) Tj ET\n`;
       objects[pageObject] =
         `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageWidth} 842] ` +
-        `/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentObject} 0 R >>`;
+        `/Resources << /Font << /F1 3 0 R /F2 4 0 R >> ` +
+        `${logoObject ? `/XObject << /Im1 ${logoObject} 0 R >> ` : ""}` +
+        `>> /Contents ${contentObject} 0 R >>`;
       objects[contentObject] = `<< /Length ${content.length} >>\nstream\n${content}endstream`;
     }
     objects[2] = `<< /Type /Pages /Kids [${pageObjects.join(" ")}] /Count ${pages.length} >>`;
+    if (logoObject) {
+      const { width, height } = quotation.logo;
+      objects[logoObject] =
+        `<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} ` +
+        `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter [/ASCIIHexDecode /DCTDecode] ` +
+        `/Length ${logoHex.length + 1} >>\nstream\n${logoHex}>\nendstream`;
+    }
 
     let pdf = "%PDF-1.4\n";
     const offsets = [0];
