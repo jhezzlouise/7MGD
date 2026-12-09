@@ -8,6 +8,8 @@ if (quotationForm) {
     currency: "PHP",
     minimumFractionDigits: 2
   });
+  const draftStorageKey = "7mgd-quotation-draft-v1";
+  const saveStatus = document.querySelector("#quote-save-status");
 
   function formatDate(value) {
     if (!value) return "";
@@ -101,14 +103,122 @@ if (quotationForm) {
     return row;
   }
 
-  quotationForm.addEventListener("input", updateQuotation);
-  quotationForm.addEventListener("change", updateQuotation);
-  document.querySelectorAll('[name="tax-type"]').forEach((radio) => {
-    radio.addEventListener("change", updateQuotation);
+  function setSaveStatus(message, isError) {
+    saveStatus.textContent = message;
+    saveStatus.classList.toggle("is-error", Boolean(isError));
+  }
+
+  function saveDraft() {
+    const draft = {
+      version: 1,
+      savedAt: new Date().toISOString(),
+      attention: quotationForm.elements.attention.value,
+      project: quotationForm.elements.project.value,
+      date: quotationForm.elements.date.value,
+      quotationNumber: quotationForm.elements.quotationNumber.value,
+      taxType: document.querySelector('[name="tax-type"]:checked').value,
+      paymentDetails: quotationForm.elements.paymentDetails.value,
+      items: Array.from(itemsContainer.querySelectorAll(".quote-item-row"), (row) => ({
+        category: row.querySelector('[name="category"]').value,
+        description: row.querySelector('[name="description"]').value,
+        quantity: row.querySelector('[name="quantity"]').value,
+        unit: row.querySelector('[name="unit"]').value,
+        unitPrice: row.querySelector('[name="unitPrice"]').value
+      })),
+      terms: Array.from(quotationForm.querySelectorAll('input[name="terms"]:checked'), (input) => input.value)
+    };
+
+    try {
+      localStorage.setItem(draftStorageKey, JSON.stringify(draft));
+      setSaveStatus(`Draft saved in this browser at ${new Date(draft.savedAt).toLocaleString()}.`, false);
+      return true;
+    } catch (error) {
+      console.error("Unable to save quotation draft:", error);
+      setSaveStatus("Could not save this quotation in the browser. Printing was stopped.", true);
+      return false;
+    }
+  }
+
+  function loadDraft() {
+    try {
+      const savedDraft = localStorage.getItem(draftStorageKey);
+      if (!savedDraft) {
+        setSaveStatus("No saved draft yet.", false);
+        return;
+      }
+
+      const draft = JSON.parse(savedDraft);
+      const fields = ["attention", "project", "date", "quotationNumber", "paymentDetails"];
+      const validItems = Array.isArray(draft?.items) && draft.items.length <= 100 &&
+        draft.items.every((item) => item && ["category", "description", "quantity", "unit", "unitPrice"]
+          .every((field) => typeof item[field] === "string"));
+      if (
+        !draft ||
+        draft.version !== 1 ||
+        !fields.every((field) => typeof draft[field] === "string") ||
+        !["vat", "non-vat"].includes(draft.taxType) ||
+        !validItems ||
+        !Array.isArray(draft.terms) ||
+        !draft.terms.every((term) => typeof term === "string")
+      ) {
+        throw new Error("Saved quotation draft has an invalid format.");
+      }
+
+      quotationForm.elements.attention.value = draft.attention;
+      quotationForm.elements.project.value = draft.project;
+      quotationForm.elements.date.value = draft.date;
+      quotationForm.elements.quotationNumber.value = draft.quotationNumber;
+      quotationForm.elements.paymentDetails.value = draft.paymentDetails;
+      document.querySelector(`[name="tax-type"][value="${draft.taxType}"]`).checked = true;
+
+      itemsContainer.replaceChildren();
+      for (const item of draft.items.length ? draft.items : [{}]) {
+        const row = createItemRow();
+        for (const field of ["category", "description", "quantity", "unit", "unitPrice"]) {
+          if (typeof item[field] !== "string") continue;
+          const input = row.querySelector(`[name="${field}"]`);
+          if (input instanceof HTMLSelectElement && !Array.from(input.options).some((option) => option.value === item[field])) {
+            continue;
+          }
+          input.value = item[field];
+        }
+        itemsContainer.append(row);
+      }
+
+      const savedTerms = new Set(draft.terms);
+      for (const input of quotationForm.querySelectorAll('input[name="terms"]')) {
+        input.checked = savedTerms.has(input.value);
+      }
+      setSaveStatus("Restored the saved draft from this browser.", false);
+    } catch (error) {
+      console.error("Unable to restore quotation draft:", error);
+      setSaveStatus("The saved draft could not be loaded. Save a new draft to replace it.", true);
+    }
+  }
+
+  function markDraftChanged() {
+    setSaveStatus("Unsaved changes. Printing will save the latest version first.", false);
+  }
+
+  quotationForm.addEventListener("input", () => {
+    updateQuotation();
+    markDraftChanged();
   });
+  quotationForm.addEventListener("change", () => {
+    updateQuotation();
+    markDraftChanged();
+  });
+  document.querySelectorAll('[name="tax-type"]').forEach((radio) => {
+    radio.addEventListener("change", () => {
+      updateQuotation();
+      markDraftChanged();
+    });
+  });
+  document.querySelector("#quote-save").addEventListener("click", saveDraft);
   document.querySelector("#add-item").addEventListener("click", () => {
     itemsContainer.append(createItemRow());
     updateQuotation();
+    markDraftChanged();
     itemsContainer.lastElementChild.querySelector('[name="description"]').focus();
   });
   itemsContainer.addEventListener("click", (event) => {
@@ -122,8 +232,12 @@ if (quotationForm) {
       removeButton.closest(".quote-item-row").remove();
     }
     updateQuotation();
+    markDraftChanged();
   });
-  document.querySelector(".quote-print").addEventListener("click", () => window.print());
+  document.querySelector(".quote-print").addEventListener("click", () => {
+    if (!quotationForm.reportValidity() || !saveDraft()) return;
+    window.print();
+  });
   document.querySelector("#admin-logout").addEventListener("click", async (event) => {
     const button = event.currentTarget;
     button.disabled = true;
@@ -149,5 +263,6 @@ if (quotationForm) {
     .slice(0, 10);
   document.querySelector("#quote-number").value =
     `7MGD-Q${today.toISOString().slice(2, 10).replace(/-/g, "")}`;
+  loadDraft();
   updateQuotation();
 }

@@ -54,7 +54,13 @@
             <label><input type="radio" name="tax-type" value="vat" checked><span>VAT quotation <small>12% VAT added</small></span></label>
             <label><input type="radio" name="tax-type" value="non-vat"><span>Non-VAT quotation <small>No VAT added</small></span></label>
           </div></div>
-          <button class="button quote-print" type="button">Print / Save PDF <span aria-hidden="true">↗</span></button>
+          <div class="quote-toolbar-actions">
+            <div class="quote-action-buttons">
+              <button class="button quote-save" id="quote-save" type="button">Save draft</button>
+              <button class="button quote-print" type="button">Print / Save PDF <span aria-hidden="true">↗</span></button>
+            </div>
+            <p class="quote-save-status" id="quote-save-status" role="status" aria-live="polite">No saved draft yet.</p>
+          </div>
         </div>
         <div class="quote-layout">
           <form class="quote-editor" id="quotation-form">
@@ -90,7 +96,7 @@
               </div>
               <p class="form-footnote">All terms appear on the quotation. Checked terms are marked; unchecked terms print as empty boxes.</p>
             </fieldset>
-            <p class="form-footnote">The quotation updates as you type. Use Print / Save PDF, then choose Save as PDF in the print dialog.</p>
+            <p class="form-footnote">Save draft stores your quotation in this browser. Print / Save PDF saves the latest changes first, then opens the print dialog.</p>
           </form>
           <article class="quote-preview" id="quotation-preview" aria-label="Quotation preview">
             <div class="quote-company">
