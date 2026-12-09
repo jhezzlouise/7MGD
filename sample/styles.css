@@ -669,3 +669,113 @@
       .quote-preview { font-size: 9pt; }
       .quote-table tr, .quote-company, .quote-recipient, .quote-terms, .quote-approvals { break-inside: avoid; }
     }
+    .admin-inquiries {
+      min-height: calc(100vh - 82px);
+      padding: 28px;
+      background: #f1f2ed;
+    }
+    .admin-inquiries-content {
+      width: 100%;
+      max-width: 1080px;
+      margin-inline: auto;
+    }
+    .admin-inquiries-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    .admin-inquiries-heading .eyebrow {
+      margin: 0 0 7px;
+      color: #777a6e;
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .admin-inquiries-heading h2 {
+      margin: 0;
+      font-size: 25px;
+      letter-spacing: -.04em;
+    }
+    .admin-inquiries-heading p:last-child {
+      max-width: 600px;
+      margin: 8px 0 0;
+      color: #65685d;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+    .admin-inquiries-refresh { flex: 0 0 auto; }
+    .admin-inquiries-refresh:disabled { opacity: .6; cursor: wait; }
+    .admin-inquiries-status {
+      margin: 0 0 12px;
+      color: #65685d;
+      font-size: 12px;
+    }
+    .admin-inquiry-list { display: grid; gap: 12px; }
+    .admin-inquiry-card {
+      padding: 20px;
+      border: 1px solid #dcddd5;
+      border-radius: 4px;
+      background: #fff;
+    }
+    .admin-inquiry-card-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .admin-inquiry-card-header h3 {
+      margin: 0;
+      overflow-wrap: anywhere;
+      font-size: 16px;
+    }
+    .admin-inquiry-card-header time {
+      grid-column: 1 / -1;
+      color: #777a6e;
+      font-size: 10px;
+    }
+    .admin-inquiry-email-status {
+      padding: 5px 8px;
+      border-radius: 20px;
+      background: #f0f1eb;
+      color: #54574c;
+      font-size: 9px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .admin-inquiry-email-status.is-sent { background: #e6f0e5; color: #315a35; }
+    .admin-inquiry-email-status.is-failed,
+    .admin-inquiry-email-status.is-not_configured { background: #f8e9e5; color: #8a3c2b; }
+    .admin-inquiry-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+      margin-top: 15px;
+    }
+    .admin-inquiry-contact p {
+      margin: 0;
+      color: #55584d;
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+    .admin-inquiry-contact strong { color: #262820; }
+    .admin-inquiry-contact a { color: inherit; text-underline-offset: 3px; }
+    .admin-inquiry-details {
+      margin: 15px 0 0;
+      padding-top: 13px;
+      border-top: 1px solid #e8e9e3;
+      color: #44473e;
+      font-size: 12px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 640px) {
+      .admin-inquiries { min-height: 0; padding: 18px; }
+      .admin-inquiries-heading { align-items: start; flex-direction: column; }
+      .admin-inquiries-heading h2 { font-size: 21px; }
+      .admin-inquiry-card { padding: 16px; }
+      .admin-inquiry-contact { display: grid; gap: 8px; }
+    }

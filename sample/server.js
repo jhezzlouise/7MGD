@@ -23,11 +23,14 @@ const port = Number(process.env.PORT) || 3000;
 const adminDataPath = process.env.ADMIN_DATA_PATH || (process.env.RAILWAY_VOLUME_MOUNT_PATH
   ? path.join(process.env.RAILWAY_VOLUME_MOUNT_PATH, "admin-users.json")
   : path.join(root, ".data", "admin-users.json"));
+const enquiriesDataPath = process.env.ENQUIRIES_DATA_PATH || path.join(path.dirname(adminDataPath), "customer-enquiries.json");
 const adminSetupToken = process.env.ADMIN_SETUP_TOKEN || "";
 const sessionLifetimeMs = 8 * 60 * 60 * 1000;
 const sessions = new Map();
 const loginAttempts = new Map();
 let adminRegistrationQueue = Promise.resolve();
+let enquiryPersistenceQueue = Promise.resolve();
+let customerEnquiries = [];
 const mimeTypes = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
@@ -143,6 +146,42 @@ async function saveAdminUsers(users) {
   }
 }
 
+async function loadCustomerEnquiries() {
+  try {
+    const data = JSON.parse(await fs.readFile(enquiriesDataPath, "utf8"));
+    if (!Array.isArray(data) || data.some((enquiry) =>
+      !enquiry || typeof enquiry.id !== "string" || typeof enquiry.name !== "string" ||
+      typeof enquiry.email !== "string" || typeof enquiry.createdAt !== "string"
+    )) {
+      throw new Error("Customer enquiry file has an invalid format.");
+    }
+    return data;
+  } catch (error) {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  }
+}
+
+async function persistCustomerEnquiries() {
+  const previousWrite = enquiryPersistenceQueue;
+  let releaseWrite;
+  enquiryPersistenceQueue = new Promise((resolve) => {
+    releaseWrite = resolve;
+  });
+  await previousWrite;
+  const temporaryPath = `${enquiriesDataPath}.${crypto.randomUUID()}.tmp`;
+  try {
+    await fs.mkdir(path.dirname(enquiriesDataPath), { recursive: true });
+    await fs.writeFile(temporaryPath, JSON.stringify(customerEnquiries, null, 2), { mode: 0o600 });
+    await fs.rename(temporaryPath, enquiriesDataPath);
+  } catch (error) {
+    await fs.rm(temporaryPath, { force: true });
+    throw error;
+  } finally {
+    releaseWrite();
+  }
+}
+
 async function hashPassword(password, salt) {
   return (await scrypt(password, salt, 64, { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 })).toString("hex");
 }
@@ -238,6 +277,18 @@ async function processAdminAuth(request, response, pathname, adminUsers) {
     });
   }
 
+  if (pathname === "/api/admin/enquiries") {
+    if (request.method !== "GET") {
+      response.setHeader("Allow", "GET");
+      return sendJson(response, 405, { error: "Method not allowed." });
+    }
+    if (!getSession(request)) return sendJson(response, 401, { error: "Admin sign-in is required." });
+    const enquiries = [...customerEnquiries].sort((left, right) =>
+      right.createdAt.localeCompare(left.createdAt)
+    );
+    return sendJson(response, 200, { enquiries });
+  }
+
   if (request.method !== "POST") {
     response.setHeader("Allow", "POST");
     return sendJson(response, 405, { error: "Method not allowed." });
@@ -311,14 +362,6 @@ async function handleEnquiry(request, response) {
     return sendJson(response, 405, { error: "Method not allowed." });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM;
-  const recipient = process.env.ENQUIRY_TO || "7mgdaluminumandglass@gmail.com";
-  if (!apiKey || !from) {
-    console.error("Email is not configured. Set RESEND_API_KEY and EMAIL_FROM.");
-    return sendJson(response, 503, { error: "Email service is not configured yet." });
-  }
-
   try {
     const input = await readJson(request);
     if (!input || typeof input !== "object" || Array.isArray(input)) {
@@ -335,6 +378,38 @@ async function handleEnquiry(request, response) {
       return sendJson(response, 400, { error: "Please provide a valid name, email, and service." });
     }
 
+    const apiKey = process.env.RESEND_API_KEY;
+    const from = process.env.EMAIL_FROM;
+    const recipient = process.env.ENQUIRY_TO || "7mgdaluminumandglass@gmail.com";
+    const enquiry = {
+      id: crypto.randomUUID(),
+      name,
+      email,
+      phone,
+      project,
+      location,
+      details,
+      createdAt: new Date().toISOString(),
+      emailStatus: apiKey && from ? "sending" : "not_configured"
+    };
+    customerEnquiries.unshift(enquiry);
+    try {
+      await persistCustomerEnquiries();
+    } catch (error) {
+      customerEnquiries = customerEnquiries.filter((savedEnquiry) => savedEnquiry.id !== enquiry.id);
+      console.error("Unable to save customer inquiry:", error);
+      return sendJson(response, 500, {
+        error: "We couldn't save your inquiry. Please contact 7MGD directly."
+      });
+    }
+
+    if (!apiKey || !from) {
+      console.error("Email is not configured. Set RESEND_API_KEY and EMAIL_FROM.");
+      return sendJson(response, 503, {
+        error: "Your inquiry was recorded, but email is not configured yet. Please contact 7MGD directly."
+      });
+    }
+
     const enquiryText = [
       `Name: ${name}`,
       `Email: ${email}`,
@@ -346,26 +421,47 @@ async function handleEnquiry(request, response) {
       details || "Not provided"
     ].join("\n");
 
-    await Promise.all([
-      sendEmail(apiKey, from, recipient, `Project enquiry from ${name}`, enquiryText, email),
-      sendEmail(
-        apiKey,
-        from,
-        email,
-        "We received your 7MGD project enquiry",
-        [
-          `Hi ${name},`,
-          "",
-          "Thank you for contacting 7MGD Aluminum & Glass. We received your project enquiry and our team will be in touch.",
-          "",
-          "Your enquiry:",
-          enquiryText,
-          "",
-          "7MGD Aluminum & Glass",
-          "(+63) 927-781-9291"
-        ].join("\n")
-      )
-    ]);
+    try {
+      await Promise.all([
+        sendEmail(apiKey, from, recipient, `Project inquiry from ${name}`, enquiryText, email),
+        sendEmail(
+          apiKey,
+          from,
+          email,
+          "We received your 7MGD project inquiry",
+          [
+            `Hi ${name},`,
+            "",
+            "Thank you for contacting 7MGD Aluminum & Glass. We received your project inquiry and our team will be in touch.",
+            "",
+            "Your inquiry:",
+            enquiryText,
+            "",
+            "7MGD Aluminum & Glass",
+            "(+63) 927-781-9291"
+          ].join("\n")
+        )
+      ]);
+    } catch (error) {
+      enquiry.emailStatus = "failed";
+      try {
+        await persistCustomerEnquiries();
+      } catch (persistenceError) {
+        console.error("Unable to save enquiry email status:", persistenceError);
+      }
+      throw error;
+    }
+
+    enquiry.emailStatus = "sent";
+    enquiry.emailSentAt = new Date().toISOString();
+    try {
+      await persistCustomerEnquiries();
+    } catch (error) {
+      console.error("Email sent, but unable to save customer inquiry status:", error);
+      return sendJson(response, 500, {
+        error: "Your inquiry email was sent, but its delivery status could not be saved. Please contact 7MGD if you need confirmation."
+      });
+    }
 
     return sendJson(response, 200, { ok: true });
   } catch (error) {
@@ -411,6 +507,7 @@ async function serveFile(request, response) {
 
 loadLocalEnvironment().then(async () => {
   const adminUsers = await loadAdminUsers();
+  customerEnquiries = await loadCustomerEnquiries();
   if (process.env.RAILWAY_ENVIRONMENT && !process.env.ADMIN_DATA_PATH && !process.env.RAILWAY_VOLUME_MOUNT_PATH) {
     console.warn("Admin accounts are stored on ephemeral disk. Mount a Railway volume and set ADMIN_DATA_PATH to persist them.");
   }
@@ -428,11 +525,13 @@ loadLocalEnvironment().then(async () => {
       response.writeHead(405, { Allow: "GET, HEAD" }).end("Method not allowed");
       return;
     }
-    if (url.pathname === "/admin-quotation.html" && !getSession(request)) {
+    if (["/admin-quotation.html", "/admin-inquiries.html"].includes(url.pathname) && !getSession(request)) {
       response.writeHead(302, { Location: "/admin-login.html", "Cache-Control": "no-store" }).end();
       return;
     }
-    if (url.pathname === "/admin-quotation.html") response.setHeader("Cache-Control", "no-store");
+    if (["/admin-quotation.html", "/admin-inquiries.html"].includes(url.pathname)) {
+      response.setHeader("Cache-Control", "no-store");
+    }
     serveFile(request, response);
   }).listen(port, () => {
     console.log(`7MGD website listening on port ${port}`);

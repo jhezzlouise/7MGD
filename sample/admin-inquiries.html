@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11120f">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Review customer project inquiries sent to 7MGD Aluminum and Glass.">
+  <title>Customer Inquiries | 7MGD Aluminum &amp; Glass</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="admin-inquiries.js" defer></script>
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="admin-quotation.html" aria-label="7MGD admin workspace">
+      <img src="images/logo.png" alt="7MGD Aluminum and Glass">
+      <span><b>Admin workspace</b><small>Quotation management</small></span>
+    </a>
+    <nav class="admin-nav" aria-label="Admin navigation">
+      <a class="admin-nav-item" href="admin-quotation.html">
+        <span aria-hidden="true">▦</span><b>Quotation Builder</b>
+      </a>
+      <a class="admin-nav-item is-active" href="admin-inquiries.html" aria-current="page">
+        <span aria-hidden="true">✉</span><b>Customer inquiries</b>
+      </a>
+      <a class="admin-nav-item" href="index.html">
+        <span aria-hidden="true">⌂</span><b>View Customer Website</b>
+      </a>
+    </nav>
+    <div class="admin-sidebar-footer">
+      <span class="admin-avatar" aria-hidden="true">7M</span>
+      <div><b>7MGD Admin</b><small>Authorized staff</small></div>
+    </div>
+  </aside>
+  <div class="admin-shell">
+    <header class="admin-topbar">
+      <div>
+        <p>Admin / Customer inquiries</p>
+        <h1>Customer inquiries</h1>
+      </div>
+      <div class="admin-topbar-actions">
+        <a class="admin-account-link" href="admin-login.html">Admin accounts</a>
+        <button class="admin-logout-button" id="admin-logout" type="button">Sign out</button>
+      </div>
+      <p class="admin-logout-status" id="admin-logout-status" role="status" aria-live="polite"></p>
+    </header>
+    <main id="main" class="admin-main">
+      <section class="admin-inquiries">
+        <div class="admin-inquiries-content">
+          <div class="admin-inquiries-heading">
+            <div>
+              <p class="eyebrow">Customer messages</p>
+              <h2>Project inquiries</h2>
+              <p>New requests from the customer website appear here. Email delivery status is shown on each inquiry.</p>
+            </div>
+            <button class="button admin-inquiries-refresh" id="refresh-inquiries" type="button">Refresh</button>
+          </div>
+          <p class="admin-inquiries-status" id="inquiry-status" role="status" aria-live="polite">Loading inquiries...</p>
+          <div class="admin-inquiry-list" id="inquiry-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

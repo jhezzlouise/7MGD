@@ -72,16 +72,16 @@ if (menuButton && navigation) {
   });
 }
 
-const quoteForm = document.querySelector("#quote-form");
-if (quoteForm) {
-  quoteForm.addEventListener("submit", async (event) => {
+const inquiryForm = document.querySelector("#inquiry-form");
+if (inquiryForm) {
+  inquiryForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
 
     const status = document.querySelector("#form-status");
     const submitButton = form.querySelector('button[type="submit"]');
-    status.textContent = "Sending your enquiry...";
+    status.textContent = "Sending your inquiry...";
     submitButton.disabled = true;
 
     try {
@@ -93,13 +93,13 @@ if (quoteForm) {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || "We couldn't send your enquiry. Please try again.");
+        throw new Error(result.error || "We couldn't send your inquiry. Please try again.");
       }
 
       form.reset();
-      status.textContent = "Your enquiry has been sent. A confirmation email is on its way.";
+      status.textContent = "Your inquiry has been sent. A confirmation email is on its way.";
     } catch (error) {
-      status.textContent = error.message || "We couldn't send your enquiry. Please try again later.";
+      status.textContent = error.message || "We couldn't send your inquiry. Please try again later.";
     } finally {
       submitButton.disabled = false;
     }
